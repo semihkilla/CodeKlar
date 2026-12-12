@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+
+// This suite exercises the detailed workspace. The default flow has its own specs.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("codeklar-layout", "classic"));
+});
 import { computerLessons } from "../src/computerLessons.js";
 import { groupTopics } from "../src/topicGroups.js";
 import { lessons, courseGroups } from "../src/data.js";

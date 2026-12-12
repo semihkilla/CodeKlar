@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Menu } from "lucide-react";
 import { Sidebar, navigation } from "./components/Sidebar";
+import { FocusLesson } from "./components/FocusLesson";
 import { Learning } from "./components/Learning";
 import { Exercises, Reference, ProgressView } from "./components/LibraryViews";
 import { courses, lessons, lessonById } from "./data";
@@ -15,8 +16,20 @@ const Projects = lazy(() => import("./components/Projects"));
 export default function App() {
   const [projectId, setProjectId] = useState(null);
   const [view, setView] = useState("learn");
-  const [course, setCourse] = useState("js");
-  const [lessonId, setLessonId] = useState("js-map");
+  const [start] = useState(() => {
+    try {const key=localStorage.getItem("codeklar-current-v2");return Object.hasOwn(lessonById,key)?lessonById[key]:lessonById["js-map"]} catch {return lessonById["js-map"]}
+  });
+  const [course, setCourse] = useState(start.course);
+  const [lessonId, setLessonId] = useState(start.id);
+  const [classic,setClassic] = useState(() => {
+    try{return localStorage.getItem("codeklar-layout")==="classic"}catch{return false}
+  });
+  useEffect(()=>{
+    try{
+      localStorage.setItem("codeklar-current-v2",lessonId);
+      localStorage.setItem("codeklar-layout",classic?"classic":"focus");
+    }catch{ /* Learning remains usable without storage. */ }
+  },[classic,lessonId]);
   const [initialTab, setInitialTab] = useState("explanation");
   const [menuOpen, setMenuOpen] = useState(false);
   const { progress, saved, record, recordSession } = useProgress();
@@ -109,7 +122,14 @@ export default function App() {
           </div>
         )}
         <main className="main-content" id="main-content">
-          {view === "learn" && (
+          {view === "learn" && !classic && initialTab!=="solution" && (
+            <FocusLesson key={lesson.id+"-"+initialTab} lesson={lesson} initialTab={initialTab}
+              progress={progress} record={record} openLesson={openLesson}
+              classic={()=>{setClassic(true);window.scrollTo(0,0)}} study={()=>navigate("sessions")}/>
+          )}
+          {view === "learn" && (classic || initialTab==="solution") && (
+            <>
+            <button className="button secondary" onClick={()=>{setInitialTab("explanation");setClassic(false);window.scrollTo(0,0)}}>Zum Lernmodus →</button>
             <Learning
               key={`${course}-${initialTab}`}
               course={course}
@@ -123,6 +143,7 @@ export default function App() {
               progress={progress}
               record={record}
             />
+            </>
           )}
           {view === "exercises" && (
             <Exercises progress={progress} openLesson={openLesson} openProjects={() => { setProjectId(null); navigate("projects"); }} openIdeas={() => navigate("ideas")} openStudy={() => navigate("sessions")} />
@@ -137,15 +158,15 @@ export default function App() {
         </main>
       </div>
       <nav className="mobile-bottom-nav" aria-label="Schnellnavigation">
-        {navigation.filter(item => item.id !== "projects" && item.id !== "ideas" && item.id !== "sessions").map(({ id, label, icon: Icon }) => (
+        {navigation.filter(item => item.id !== "projects" && item.id !== "ideas").map(({ id, label, icon: Icon }) => (
           <button
             key={id}
-            aria-current={(view === id || ((view === "projects" || view === "ideas" || view === "sessions") && id === "exercises")) ? "page" : undefined}
-            className={(view === id || ((view === "projects" || view === "ideas" || view === "sessions") && id === "exercises")) ? "selected" : ""}
+            aria-current={(view === id || ((view === "projects" || view === "ideas") && id === "exercises")) ? "page" : undefined}
+            className={(view === id || ((view === "projects" || view === "ideas") && id === "exercises")) ? "selected" : ""}
             onClick={() => navigate(id)}
           >
             <Icon size={23} strokeWidth={1.8} />
-            <span>{label}</span>
+            <span>{id==="sessions"?"Runden":id==="reference"?"Wissen":label}</span>
           </button>
         ))}
       </nav>

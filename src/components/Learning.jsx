@@ -32,7 +32,7 @@ export function ProgressStrip({ solved, total }) {
   );
 }
 
-function Quiz({ lesson, record }) {
+export function Quiz({ lesson, record }) {
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
   const correct = selected === lesson.answer;
@@ -82,7 +82,7 @@ function Quiz({ lesson, record }) {
           <p>
             {correct
               ? lesson.explanation
-              : "Lies das Beispiel noch einmal und nutze den Hinweis. Du kannst es erneut versuchen."}
+              : lesson.hints?.[0] || "Lies das Beispiel noch einmal. Du kannst es erneut versuchen."}
           </p>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { FocusPath } from "./FocusPath";
 import { useState } from "react";
 import { courses, lessons } from "../data";
 import { stepsFor, traces, practiceFor, mapResult } from "../focusModel";
@@ -350,7 +351,6 @@ export function FocusLesson({
   const [phase, setPhase] = useState(initialTab === "task" ? 2 : 0);
   const [visited, setVisited] = useState(initialTab === "task");
   const [passed, setPassed] = useState(false);
-  const [query, setQuery] = useState("");
   const [pathOpen, setPathOpen] = useState(false);
   const list = lessons.filter((item) => item.course === l.course);
   const position = list.indexOf(l);
@@ -366,11 +366,6 @@ export function FocusLesson({
     record(id, result);
     setPassed(result);
   }
-  const filtered = list.filter((item) =>
-    (item.category + " " + item.title)
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  );
   return (
     <div className="fc">
       <div className="fc-row">
@@ -388,30 +383,14 @@ export function FocusLesson({
         <summary>
           Lernpfad & Themen{progress.solved[l.id] ? " · ✓ Gelöst" : ""}
         </summary>
-        <input
-          type="search"
-          aria-label="Lektionen durchsuchen"
-          placeholder="Thema finden"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <div className="fc-list">
-          {pathOpen &&
-            filtered.map((item) => (
-              <button
-                key={item.id}
-                aria-current={item.id === l.id ? "step" : undefined}
-                onClick={(e) => {
-                  e.currentTarget.closest("details").open = false;
-                  openLesson(item.id);
-                }}
-              >
-                {progress.solved[item.id] ? "✓ " : ""}
-                {item.title}
-              </button>
-            ))}
-          {!filtered.length && <p>Kein Treffer in diesem Fach.</p>}
-        </div>
+        {pathOpen && (
+          <FocusPath
+            list={list}
+            current={l}
+            solved={progress.solved}
+            openLesson={openLesson}
+          />
+        )}
       </details>
       <div className="fc-tabs">
         {["Verstehen", "Üben", "Prüfen"].map((label, i) => (
@@ -470,41 +449,43 @@ export function FocusLesson({
           </button>
         )}
       </div>
-      <div className="fc-row fc-bottom">
-        <button className="fc-link" onClick={classic}>
-          Ausführliche Ansicht & Labore
-        </button>
-        <button className="fc-link" onClick={study}>
-          Lernrunde →
-        </button>
-      </div>
-      {queue.length > 0 && (
-        <button
-          className="fc-link"
-          onClick={() =>
-            queue[0].lesson.id === l.id
-              ? change(2)
-              : openLesson(queue[0].lesson.id, "task")
-          }
-        >
-          {queue.length} fällig · {queue[0].lesson.name} wiederholen
-        </button>
-      )}
-      <div className="fc-row">
-        <button
-          className="fc-link"
-          disabled={!position}
-          onClick={() => openLesson(list[position - 1].id)}
-        >
-          ← Vorige Lektion
-        </button>
-        <button
-          className="fc-link"
-          disabled={!next}
-          onClick={() => openLesson(next.id)}
-        >
-          Nächste Lektion →
-        </button>
+      <div className="fc-actions">
+        <div className="fc-bottom">
+          <button className="fc-link" onClick={classic}>
+            Ausführliche Ansicht & Labore
+          </button>
+          <button className="fc-link" onClick={study}>
+            Lernrunde →
+          </button>
+        </div>
+        {queue.length > 0 && (
+          <button
+            className="fc-link"
+            onClick={() =>
+              queue[0].lesson.id === l.id
+                ? change(2)
+                : openLesson(queue[0].lesson.id, "task")
+            }
+          >
+            {queue.length} fällig · {queue[0].lesson.name} wiederholen
+          </button>
+        )}
+        <div className="fc-neighbors">
+          <button
+            className="fc-link"
+            disabled={!position}
+            onClick={() => openLesson(list[position - 1].id)}
+          >
+            ← Vorige Lektion
+          </button>
+          <button
+            className="fc-link"
+            disabled={!next}
+            onClick={() => openLesson(next.id)}
+          >
+            Nächste Lektion →
+          </button>
+        </div>
       </div>
     </div>
   );

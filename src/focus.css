@@ -160,8 +160,7 @@
   color: var(--muted);
 }
 .fc-list {
-  max-height: 42vh;
-  overflow: auto;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 6px;
 }
@@ -225,9 +224,7 @@
   .fc-row {
     gap: 4px;
   }
-  .fc .fc-bottom {
-    flex-wrap: wrap;
-  }
+
   .fc p {
     font-size: 15px;
     margin: 8px 0 12px;
@@ -276,4 +273,97 @@
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+.fc .fc-link,
+.fc .fc-primary,
+.fc .fc-list button,
+.fc .fc-path input {
+  appearance: none;
+  border-radius: 6px;
+}
+.fc .fc-link {
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+}
+.fc-actions,
+.fc-browser {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.fc-bottom,
+.fc-neighbors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.fc-bottom {
+  padding-top: 16px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.fc .fc-actions button.fc-link,
+.fc .fc-pager button.fc-link {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 8px;
+  line-height: 1.35;
+  min-height: 46px;
+}
+.fc .fc-bottom button.fc-link {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: var(--accent-soft);
+}
+.fc .fc-actions button.fc-link:hover:not(:disabled),
+.fc .fc-list button:hover {
+  border-color: var(--accent);
+}
+.fc-browser {
+  padding: 8px 0 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fc-browser label {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.fc-browser select {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 6px;
+}
+.fc-browser .fc-list button {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: 24px minmax(0, 1fr);
+  line-height: 1.4;
+  font-size: 15px;
+}
+.fc-browser .fc-list button span {
+  color: var(--accent);
+  font: 13px monospace;
+  text-align: center;
+}
+.fc-browser small {
+  display: block;
+}
+.fc-browser .fc-row {
+  min-height: 32px;
+}
+@media (max-width: 360px) {
+  .fc-bottom {
+    grid-template-columns: 1fr;
+  }
 }

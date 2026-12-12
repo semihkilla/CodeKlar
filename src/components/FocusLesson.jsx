@@ -1,3 +1,4 @@
+import { stepExample, exampleCaption } from "../stepFocus";
 import { FocusPath } from "./FocusPath";
 import { useState } from "react";
 import { courses, lessons } from "../data";
@@ -8,6 +9,45 @@ import { Highlight } from "./CodeEditor";
 import { Quiz } from "./Learning";
 import { ComplexityCheck, ChallengeClock } from "./ChallengeTools";
 import "../focus.css";
+
+function MarkedCode({ code, start, term, syntax }) {
+  const paint = (value) => (syntax ? <Highlight code={value} /> : value);
+  if (start < 0) return <pre>{paint(code)}</pre>;
+  const from = code.lastIndexOf("\n", start - 1) + 1;
+  const newline = code.indexOf("\n", start + term.length);
+  const to = newline < 0 ? code.length : newline;
+  const line = (
+    <span className="fc-line">
+      {paint(code.slice(from, start))}
+      <mark>{term}</mark>
+      {paint(code.slice(start + term.length, to))}
+    </span>
+  );
+  if (code.length > 400 || code.split("\n").length > 10) {
+    const number = code.slice(0, from).split("\n").length;
+    return (
+      <>
+        <small>Zeile {number}</small>
+        <pre>{line}</pre>
+        <details>
+          <summary>Ganzes Beispiel ansehen</summary>
+          <pre>
+            {paint(code.slice(0, from))}
+            {line}
+            {paint(code.slice(to))}
+          </pre>
+        </details>
+      </>
+    );
+  }
+  return (
+    <pre>
+      {paint(code.slice(0, from))}
+      {line}
+      {paint(code.slice(to))}
+    </pre>
+  );
+}
 
 function Example({ lesson: l }) {
   const [index, setIndex] = useState(0);
@@ -24,18 +64,22 @@ function Example({ lesson: l }) {
       : [];
 
   const map = l.id === "js-map";
-  const code = map
-    ? "const zahlen = [1, 2, 3];\nconst neu = zahlen.map(\n  zahl => zahl * 2\n);"
-    : l.example;
-  const short = code.split("\n").length <= 10 && code.length <= 400;
+  const focus = stepExample(l, index, steps[index] || rows[index]);
+  const { code, term } = focus;
+  const caption =
+    (trace && exampleCaption(l.id, index, rows[index])) ||
+    steps[index]?.[1] ||
+    [start, action, end].join(" → ");
+  const emphasis =
+    term && caption.includes(term) ? term : trace ? start : undefined;
+  const offset = emphasis ? caption.indexOf(emphasis) : -1;
+  const short =
+    focus.start >= 0 || (code.split("\n").length <= 10 && code.length <= 400);
   const snippet = (
-    <pre>
-      {["java", "js", "python"].includes(l.course) ? (
-        <Highlight code={code} />
-      ) : (
-        code
-      )}
-    </pre>
+    <MarkedCode
+      {...focus}
+      syntax={["java", "js", "python"].includes(l.course)}
+    />
   );
   return (
     <>
@@ -77,26 +121,15 @@ function Example({ lesson: l }) {
             </button>
           ))}
         </div>
-        <div aria-live="polite">
-          {trace ? (
-            <p>
-              {map ? (
-                <>
-                  Für <b>zahl = {start}</b> entsteht <b>{end}</b>. Das Original
-                  bleibt [1, 2, 3].
-                </>
-              ) : (
-                <>
-                  {steps[index]?.[1] || (
-                    <>
-                      {start} → {action} → <b>{end}</b>
-                    </>
-                  )}
-                </>
-              )}
-            </p>
+        <div className="fc-explain" aria-live="polite" aria-atomic="true">
+          {offset < 0 ? (
+            caption
           ) : (
-            <p>{action}</p>
+            <>
+              {caption.slice(0, offset)}
+              <mark>{emphasis}</mark>
+              {caption.slice(offset + emphasis.length)}
+            </>
           )}
         </div>
         {rows.length > 1 && (

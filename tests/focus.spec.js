@@ -50,3 +50,26 @@ test("Neutral dark mode, individual tasks and timed rounds", async ({ page }) =>
   await page.getByLabel("Modus der Runde").selectOption("exam");
   await expect(page.getByLabel("Zeitlimit")).toBeVisible();
 });
+
+test("Every visual step points into its own example", async () => {
+  const {stepExample} = await import("../src/stepFocus.js");
+  const {traces} = await import("../src/focusModel.js");
+  for (const l of lessons) {
+    const steps=stepsFor(l);
+    for(const [index,row] of (traces[l.id] || steps).entries()){
+      const {code,start,term}=stepExample(l,index,steps[index] || row);
+      if(traces[l.id]) expect(start,l.id).toBeGreaterThanOrEqual(0);
+      if(start>=0) expect(code.slice(start,start+term.length)).toBe(term);
+    }
+  }
+});
+
+test("The active input follows the selected map step",async({page})=>{
+  await page.goto("/");
+  const active=page.locator(".fc-box pre mark");
+  await expect(active).toHaveText("1");
+  await page.getByRole("button",{name:"Weiter →",exact:true}).click();
+  await expect(active).toHaveText("2");
+  await page.locator(".fc-trace button").last().click();
+  await expect(active).toHaveText("3");
+});

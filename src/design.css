@@ -235,3 +235,16 @@ body { background: var(--background); color: var(--text); }
   .mobile-project-links button {appearance:none;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;min-height:44px;font-weight:600;}
 }
 .study-page .page-intro, .page-intro:has(>h1:only-child) {margin-bottom:20px;}
+.computer-reading-steps .reading-select {
+  display:block; width:100%; min-height:44px; padding:4px 10px 4px 0;
+  color:inherit; font:inherit; text-align:left; background:transparent;
+  border:0; border-radius:0; white-space:normal; overflow-wrap:anywhere;
+}
+.computer-reading-steps li.reading-current {
+  background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent);
+  color:var(--text); border-radius:6px;
+}
+.computer-reading-steps li.reading-current::before {
+  left:8px; background:var(--accent); color:var(--on-accent);
+}
+.reading-match {background:var(--accent);color:var(--on-accent);border-radius:3px;box-shadow:0 0 0 2px var(--accent)}

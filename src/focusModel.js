@@ -18,8 +18,8 @@ export const traces = {
   ],
   "react-state": [
     ["Start", "Wert", "0"],
-    ["Klick", "+ 1", "1"],
-    ["Klick", "+ 1", "2"],
+    ["1. Update", "+ 1", "1"],
+    ["2. Update", "+ 1", "2"],
   ],
   "angular-binding": [
     ["false", "disabled", "aktiv"],
@@ -97,6 +97,7 @@ export const traces = {
     ["i = 2", "i < 2", "nein"],
   ],
   "python-variables": [
+    ["Start", "punkte", "3"],
     ["3", "+ 2", "5"],
     ["5", "print", "5"],
   ],

@@ -1,3 +1,4 @@
+import { stepExample } from "../stepFocus";
 import { PhysicsCompass, PhysicsStudy } from './PhysicsStudy.jsx';
 import { PythonLessonHelp } from "./PythonLessonHelp";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -103,6 +104,8 @@ function LessonPanel({
   const [hintCount, setHintCount] = useState(0);
   const sample = lesson.challenge?.sample || lesson.tests?.[0];
   const guide = lesson.guide || computerGuides[lesson.id];
+  const [readingStep, setReadingStep] = useState(0);
+  const focus = guide && stepExample(lesson, readingStep, [String(readingStep+1),guide[1][readingStep]], true);
   const science = ["physics","electrical"].includes(lesson.course);
   const technology = isTechnologyCourse(lesson.course);
   return (
@@ -152,11 +155,17 @@ function LessonPanel({
           <>
             {(lesson.course === "computer" || lesson.guide) ? <>
               <p className="lesson-description">{guide?.[0] ?? lesson.description}</p>
-              {guide && <><h3 className="reading-label">Schritt für Schritt</h3><ol className="computer-reading-steps">{guide[1].map(text => <li key={text}>{text}</li>)}</ol></>}
+              {guide && <><h3 className="reading-label">Schritt für Schritt</h3><ol className="computer-reading-steps">{guide[1].map((text,i) => (
+                  <li key={i} className={readingStep===i ? "reading-current" : ""}>
+                    <button className="reading-select" aria-pressed={readingStep===i} onClick={()=>setReadingStep(i)}>{text}</button>
+                  </li>
+                ))}</ol></>}
               {lesson.everyday && <p className="learning-analogy"><strong>Im Alltag</strong>{lesson.everyday}</p>}
               {lesson.useCase && <p className="learning-analogy"><strong>Wofür brauche ich das?</strong>{lesson.useCase}</p>}
               <h3 className="reading-label">Ein kleines Beispiel</h3>
-              {science ? <ScienceExample lesson={lesson} /> : technology ? <KnowledgeExample lesson={lesson} /> : <pre className="syntax-strip">{lesson.example}</pre>}
+              {science ? <ScienceExample lesson={lesson} /> : technology ? <KnowledgeExample lesson={lesson} /> : <pre className="syntax-strip">{focus?.start>=0 ? (
+                <>{lesson.example.slice(0,focus.start)}<mark className="reading-match">{focus.term}</mark>{lesson.example.slice(focus.start+focus.term.length)}</>
+              ) : lesson.example}</pre>}
               {lesson.physicsStudy && <PhysicsStudy key={`physics-${lesson.id}`} lesson={lesson} />}
               {science && <FormulaWorkshop key={lesson.id} course={lesson.course} lessonId={lesson.id} />}
               {lesson.pitfall && <div className="learning-pitfall"><strong>Typischer Stolperstein</strong><p>{lesson.pitfall}</p></div>}

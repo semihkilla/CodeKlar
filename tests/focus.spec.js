@@ -32,8 +32,21 @@ test("Mobile learning keeps practice separate from code tests", async ({
   await button("3 Prüfen").click();
   await expect(editor).toHaveValue(solution);
   await button("Lösung prüfen").click();
-  await expect(page.getByText(/Prüfung bestanden/)).toBeVisible();
+  await expect(page.getByText(/Geschafft! Dein Fortschritt/)).toBeVisible();
   await button("Weiter mit .filter() →").click();
   await page.reload();
   await expect(page.locator(".fc h1")).toContainText(".filter");
+});
+
+test("Neutral dark mode, individual tasks and timed rounds", async ({ page }) => {
+  await page.setViewportSize({width:402,height:730});
+  await page.goto("/");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(32, 33, 36)");
+  const nav = page.getByLabel("Schnellnavigation");
+  await nav.getByRole("button",{name:"Übungen"}).click();
+  await expect(page.getByText("Lern- & Prüfungsmodus →")).toHaveCount(0);
+  await expect(page.getByLabel("Status filtern")).toBeVisible();
+  await nav.getByRole("button",{name:"Runden"}).click();
+  await page.getByLabel("Modus der Runde").selectOption("exam");
+  await expect(page.getByLabel("Zeitlimit")).toBeVisible();
 });

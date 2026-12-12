@@ -1,16 +1,16 @@
-/* Mint Focus: shared light/dark tokens and the compact reading surface. */
+/* Shared light/dark tokens and the compact reading surface. */
 :root {
   color-scheme: dark;
-  --background: #0e1514;
-  --surface: #151e1c;
-  --sidebar: #111a18;
-  --soft: #202d29;
-  --code: #101a17;
-  --text: #edf4f0;
-  --muted: #a7b9b0;
-  --border: #304239;
+  --background: #202124;
+  --surface: #292a2e;
+  --sidebar: #242529;
+  --soft: #323337;
+  --code: #1a1b1e;
+  --text: #f1f2f4;
+  --muted: #b9bbc2;
+  --border: #45474e;
   --accent: #78dca8;
-  --on-accent: #092219;
+  --on-accent: #141618;
   --success: #78dca8;
   --success-soft: #17392b;
   --error: #ffacb0;
@@ -20,7 +20,7 @@
   --number: #efbf70;
   --method: #e1d291;
   --string: #93dbb3;
-  --comment: #9eb0a6;
+  --comment: #aaadb6;
   --accent-dark: var(--accent);
   --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
 }
@@ -63,7 +63,7 @@ body { background: var(--background); color: var(--text); }
 .mobile-workspace-switch button.selected, .lesson-picker button.selected,
 .idea-next button:last-child:not(:disabled) { color: var(--on-accent); }
 .lesson-picker button.selected { background: var(--accent); }
-.accent-option > span { color: #092219; }
+.accent-option > span { color: #141618; }
 .code-editor { color: var(--text); }
 .token-keyword { color: var(--keyword); }
 .token-number { color: var(--number); }
@@ -227,3 +227,11 @@ body { background: var(--background); color: var(--text); }
 .physics-skills input { margin-top:5px; width:20px; height:20px; flex-shrink:0; accent-color:var(--accent); }
 .physics-skills label strong { display:block; }
 @media(max-width:480px){ .physics-controls { grid-template-columns:1fr;gap:12px; } .physics-plot text { font-size:13px; } }
+
+/* These destinations already live in the desktop sidebar. */
+.mobile-project-links { display:none; }
+@media (max-width:720px), (max-width:1000px) and (pointer:coarse) {
+  .mobile-project-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;}
+  .mobile-project-links button {appearance:none;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;min-height:44px;font-weight:600;}
+}
+.study-page .page-intro, .page-intro:has(>h1:only-child) {margin-bottom:20px;}

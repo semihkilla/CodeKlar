@@ -300,7 +300,7 @@
 }
 .fc-bottom {
   padding-top: 16px;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-columns: 1fr;
 }
 .fc .fc-actions button.fc-link,
 .fc .fc-pager button.fc-link {
@@ -362,8 +362,5 @@
 .fc-browser .fc-row {
   min-height: 32px;
 }
-@media (max-width: 360px) {
-  .fc-bottom {
-    grid-template-columns: 1fr;
-  }
-}
+.fc-neighbors button:last-child { grid-column: 2; }
+.fc-neighbors button:only-child { grid-column: 1 / -1; }

@@ -346,7 +346,6 @@ export function FocusLesson({
   record,
   openLesson,
   classic,
-  study,
 }) {
   const [phase, setPhase] = useState(initialTab === "task" ? 2 : 0);
   const [visited, setVisited] = useState(initialTab === "task");
@@ -438,11 +437,6 @@ export function FocusLesson({
               <p>{hint}</p>
             </details>
           ))}
-        {passed && (
-          <p className="fc-good" role="status">
-            ✓ Prüfung bestanden. Die Lektion zählt für deinen Fortschritt.
-          </p>
-        )}
         {passed && next && (
           <button className="fc-primary" onClick={() => openLesson(next.id)}>
             Weiter mit {next.name} →
@@ -454,11 +448,8 @@ export function FocusLesson({
           <button className="fc-link" onClick={classic}>
             Ausführliche Ansicht & Labore
           </button>
-          <button className="fc-link" onClick={study}>
-            Lernrunde →
-          </button>
         </div>
-        {queue.length > 0 && (
+        {queue.length > 0 && !(phase === 2 && queue[0].lesson.id === l.id) && (
           <button
             className="fc-link"
             onClick={() =>
@@ -473,18 +464,16 @@ export function FocusLesson({
         <div className="fc-neighbors">
           <button
             className="fc-link"
-            disabled={!position}
+            hidden={!position}
             onClick={() => openLesson(list[position - 1].id)}
           >
             ← Vorige Lektion
           </button>
-          <button
-            className="fc-link"
-            disabled={!next}
-            onClick={() => openLesson(next.id)}
-          >
-            Nächste Lektion →
-          </button>
+          {next && !(phase === 2 && passed) && (
+            <button className="fc-link" onClick={() => openLesson(next.id)}>
+              Nächste Lektion →
+            </button>
+          )}
         </div>
       </div>
     </div>

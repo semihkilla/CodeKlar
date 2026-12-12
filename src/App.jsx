@@ -125,7 +125,7 @@ export default function App() {
           {view === "learn" && !classic && initialTab!=="solution" && (
             <FocusLesson key={lesson.id+"-"+initialTab} lesson={lesson} initialTab={initialTab}
               progress={progress} record={record} openLesson={openLesson}
-              classic={()=>{setClassic(true);window.scrollTo(0,0)}} study={()=>navigate("sessions")}/>
+              classic={()=>{setClassic(true);window.scrollTo(0,0)}}/>
           )}
           {view === "learn" && (classic || initialTab==="solution") && (
             <>
@@ -146,7 +146,7 @@ export default function App() {
             </>
           )}
           {view === "exercises" && (
-            <Exercises progress={progress} openLesson={openLesson} openProjects={() => { setProjectId(null); navigate("projects"); }} openIdeas={() => navigate("ideas")} openStudy={() => navigate("sessions")} />
+            <Exercises progress={progress} openLesson={openLesson} openProjects={() => { setProjectId(null); navigate("projects"); }} openIdeas={() => navigate("ideas")} />
           )}
           {view === "projects" && <Suspense fallback={<p role="status">Projektbeispiele werden geladen …</p>}><Projects key={projectId || "all"} course={course} initialProjectId={projectId} openLesson={openLesson} /></Suspense>}
           {view === "ideas" && <Suspense fallback={<p role="status">Baupläne werden geladen …</p>}><IdeaToCode openProject={id => { setProjectId(id); navigate("projects"); }} /></Suspense>}

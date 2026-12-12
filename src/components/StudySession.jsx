@@ -55,9 +55,9 @@ export default function StudySession({ course: initialCourse, progress, recordSe
   const diagnostics = session?.status === "finished" ? chapterResults(session,resultGroups) : [];
   const summary = session?.status === 'finished' ? sessionSummary(session) : null;
   return <section className="study-page">
-    <div className="page-intro"><h1>Lernen mit einem klaren Ablauf.</h1><p>Eine Sprache, eine kurze Runde. Wiederhole fälligen Stoff, kläre Fehler und prüfe deinen Stand.</p></div>
-    <p className="study-note" role="status">{saved ? 'Runde und Ergebnisse sind auf diesem Gerät gespeichert.' : 'Speichern nicht möglich: Beim Schließen könnten Runde und Ergebnisse verloren gehen.'}</p>
+    {!saved && <p className="study-note" role="status">Speichern nicht möglich. Beim Schließen könnten Runde und Ergebnisse verloren gehen.</p>}
     {!session && <>
+      <div className="page-intro"><h1>Lernrunden & Prüfungen</h1></div>
       <div className="study-setup">
         <label>Lernbereich<select aria-label="Lernbereich der Runde" value={course} onChange={e=>{setCourse(e.target.value);setChapter('all');}}>{courses.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         <label>Kapitel<select aria-label="Kapitel der Runde" value={chapter} onChange={e=>setChapter(e.target.value)}><option value="all">Alle Kapitel</option>{groups.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select></label>

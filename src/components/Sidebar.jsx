@@ -1,4 +1,5 @@
 import {
+  Timer,
   Cpu,
   Network,
   Cloud,
@@ -30,7 +31,7 @@ import { courses, courseGroups } from "../data";
 export const navigation = [
   { id: "learn", label: "Lernen", icon: BookOpen },
   { id: "exercises", label: "Übungen", icon: ClipboardList },
-  { id: "sessions", label: "Lernrunden", icon: BookOpen },
+  { id: "sessions", label: "Lernrunden", icon: Timer },
   { id: "ideas", label: "Idee → Code", icon: CodeXml },
   { id: "projects", label: "Projekte", icon: Rocket },
   { id: "reference", label: "Nachschlagen", icon: Search },

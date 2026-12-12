@@ -34,7 +34,7 @@ function SearchField({ value, onChange, placeholder }) {
   );
 }
 
-export function Exercises({ progress, openLesson, openProjects, openIdeas, openStudy }) {
+export function Exercises({ progress, openLesson, openProjects, openIdeas }) {
   const [mode, setMode] = useState("all");
   const [query, setQuery] = useState("");
   const [course, setCourse] = useState("all");
@@ -54,11 +54,11 @@ export function Exercises({ progress, openLesson, openProjects, openIdeas, openS
   return (
     <>
       <div className="page-intro">
-        <h1>Vom Verstehen zum Anwenden.</h1>
-        <p>Kleine Aufgaben. Klare Rückmeldung. Dein nächster Schritt.</p>
-      <button className="text-button idea-entry" onClick={openStudy}>Lern- & Prüfungsmodus →</button>
-      <button className="text-button idea-entry" onClick={openIdeas}>Von der Idee zum Code →</button>
-      <button className="text-button" onClick={openProjects}>Projektideen für alle Lernbereiche →</button>
+        <h1>Übungen</h1>
+        <div className="mobile-project-links">
+          <button aria-label="Von der Idee zum Code →" onClick={openIdeas}>Idee → Code</button>
+          <button aria-label="Projektideen für alle Lernbereiche →" onClick={openProjects}>Projekte</button>
+        </div>
       </div>
       <nav className="reference-modes" aria-label="Übungsbereiche"><button className={`button ${mode === "all" ? "primary" : "secondary"}`} aria-pressed={mode === "all"} onClick={()=>setMode("all")}>Alle Aufgaben</button><button className={`button ${mode === "challenges" ? "primary" : "secondary"}`} aria-pressed={mode === "challenges"} onClick={()=>setMode("challenges")}>Algorithmus-Challenges</button></nav>
       {mode === "challenges" ? <ChallengeList progress={progress} openLesson={openLesson} /> : <>
@@ -85,7 +85,7 @@ export function Exercises({ progress, openLesson, openProjects, openIdeas, openS
           value={status}
           onChange={(event) => setStatus(event.target.value)}
         >
-          <option value="all">Alle Aufgaben</option>
+          <option value="all">Jeder Status</option>
           <option value="open">Noch offen</option>
           <option value="solved">Gelöst</option>
           <option value="review">Zur Wiederholung</option>
@@ -158,10 +158,7 @@ export function Reference({ openLesson }) {
   return (
     <>
       <div className="page-intro">
-        <h1>Die Erklärung ist einen Klick entfernt.</h1>
-        <p>
-          Operatoren und Methoden – mit Bedeutung, Rückgabewert und Beispiel.
-        </p>
+        <h1>Nachschlagen</h1>
       </div>
       <nav className="reference-modes" aria-label="Nachschlagewerkzeuge">
         {[["lookup", "Begriffe suchen"], ["compare", "Methoden vergleichen"], ["errors", "Fehler verstehen"]].map(([id, label]) => <button key={id} className={`button ${mode === id ? "primary" : "secondary"}`} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
@@ -248,10 +245,7 @@ export function ProgressView({ progress, openLesson }) {
   return (
     <>
       <div className="page-intro">
-        <h1>Jeder gelöste Schritt zählt.</h1>
-        <p>
-          Hier siehst du, was du bereits geübt und erfolgreich angewendet hast.
-        </p>
+        <h1>Dein Fortschritt</h1>
       </div>
       <div className="progress-overview">
         <div>
